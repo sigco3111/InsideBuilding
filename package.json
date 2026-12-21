@@ -1,0 +1,17 @@
+{
+  "name": "inside-building",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "build:native": "pwsh -NoProfile -File ./build.ps1",
+    "test": "node test/lobby.cjs && node test/observing.cjs",
+    "build:inspect": "node build.cjs --inspect-rooms"
+  },
+  "devDependencies": {
+    "three": "0.170.0",
+    "esbuild": "0.25.11",
+    "meshoptimizer": "0.24.0",
+    "playwright-core": "1.56.1"
+  }
+}

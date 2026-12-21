@@ -1,0 +1,10 @@
+node_modules/
+build/
+Inside Building.html
+src/audio/
+src/*.bin
+src/portraits.pack
+src/outfits.pack
+__pycache__/
+*.blend*
+.env*

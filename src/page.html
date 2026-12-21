@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101825">
+<meta name="description" content="Follow 99 people through nine floors and a rooftop garden. Discover eight stories in a 3D observation game you can play in your browser.">
+<meta property="og:title" content="Inside Building · After Hours">
+<meta property="og:image" content="https://t9t9.github.io/InsideBuilding/media/menu.jpg">
+<meta property="og:url" content="https://t9t9.github.io/InsideBuilding/">
+<title>Inside Building · After Hours</title>
+<link rel="icon" href="data:,">
+<style>/* UI */</style>
+
+</head>
+<body>
+<canvas id="world" aria-label="Live 3D cutaway of the building"></canvas>
+<div id="vignette"></div>
+<div id="labels"></div>
+<header>
+ <button id="logo" title="Return to main menu (Esc)" aria-label="Return to main menu"><svg viewBox="0 0 36 44" width="34" height="42" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M2 33V10l16-8 16 8v23l-16 8zm0-23 16 8 16-8M18 18v23M2 18l16 8 16-8M2 26l16 8 16-8"/><path d="m18 26 16-8v8l-16 8ZM2 10l16 8v8L2 18z" fill="currentColor"/></svg>
+ <span class="brand">Inside Building<small>After Hours</small></span></button>
+ <aside>
+ <button id="log" class="glass" title="Journal (L)"><i data-i="book"></i><span>Journal</span><b id="count">0 / 8</b></button>
+ <div id="settings" class="glass">
+  <button id="weather" title="Turn on rain (R)" aria-label="Toggle rain"><i data-i="moon"></i></button>
+  <button id="sound" title="Unmute (M)" aria-label="Unmute"><i data-i="mute"></i></button>
+  <button id="mixer" title="Audio settings (B)" aria-label="Audio settings" aria-controls="mixPanel" aria-expanded="false"><i data-i="mixer"></i></button>
+  <button id="graphics" title="Change graphics quality" aria-label="Graphics quality"><strong id="quality">HIGH</strong><span id="fps">– FPS</span></button>
+  <button id="help" title="How to play (?)" aria-label="How to play"><i data-i="help"></i></button>
+ </div>
+ </aside>
+</header>
+<section id="mixPanel" class="glass" hidden aria-label="Volume controls">
+ <div class="row"><b>Audio settings</b><button id="mixClose" aria-label="Close audio settings"><i data-i="close"></i></button></div>
+ <label for="musicGain">Music <output id="musicLevel">76%</output></label>
+ <input type="range" id="musicGain" min="0" max="100" value="76">
+ <label for="roomGain">Ambience & effects <output id="roomLevel">90%</output></label>
+ <input type="range" id="roomGain" min="0" max="100" value="90">
+ <small id="hearing"></small>
+ <small>Blues · <a href="https://patrickdearteaga.com/" target="_blank" rel="noopener">Patrick de Arteaga</a></small>
+</section>
+<nav id="floors" class="glass" aria-label="Select a floor"></nav>
+<div id="task" hidden></div>
+<div id="controls" class="glass">
+ <div class="time"><span id="clock">20:12</span><small id="phase">Evening</small></div>
+ <div id="playback"><button id="pause" title="Pause (Space)" aria-label="Pause"><i data-i="pause"></i></button><button data-speed="1" class="on">1×</button><button data-speed="2">2×</button><button data-speed="5">5×</button></div>
+ <div class="track"><input id="scrub" type="range" min="0" max="480" value="132" step=".1" aria-label="Time of night"><div class="ticks"><span>18:00</span><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span></div></div>
+</div>
+<div id="tools" class="glass">
+ <button id="chat" title="Find a conversation (C)" aria-label="Find a conversation"><i data-i="chat"></i></button>
+ <button id="stairs" title="Follow someone on the stairs (S)" aria-label="Follow the stairs"><i data-i="stairs"></i></button>
+ <button id="elevator" title="Follow an elevator ride (E)" aria-label="Follow the elevator"><i data-i="elevator"></i></button>
+ <button id="street" title="Traffic · Café · Skyline (V)" aria-label="Street views"><i data-i="street"></i></button>
+ <button id="tags" title="Toggle thoughts (T)" aria-label="Toggle thoughts"><i data-i="label"></i></button>
+ <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button><button id="minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button>
+ <button id="home" title="Overview (0)" aria-label="Overview"><i data-i="home"></i></button>
+</div>
+<section id="person" class="glass" hidden>
+ <button id="unfollow" aria-label="Stop following"><i data-i="close"></i></button>
+ <small id="personFloor"></small><h2><span id="personName"></span><em id="role"></em></h2>
+ <div id="thought"></div><p id="state"></p><div class="row">Fatigue <span id="percent"></span></div><div id="bar"><div></div></div>
+ <button id="face" title="Toggle close-up (F)">Close-up (F)</button>
+</section>
+<dialog id="lobby" aria-labelledby="gameTitle" aria-describedby="subtitle">
+ <div class="embers" aria-hidden="true"></div>
+ <div class="front">
+  <svg class="skyline" viewBox="0 0 220 68" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">
+   <path d="M5 59h210M38 63h48m48 0h48M54 59V46h15v13m0-15V31l14 4v24m0-19h13v19m-9-19V24h11v35m0-36 12-7 12 7v36m-19-39v-7l7-4 7 4v7m-7-11V2m0 14v43m12-26h12v26m-8-26V21l12 6v32m0-18h14v18m0-11h13v11"/>
+   <path d="M60 51v3m4-3v3m10-16v3m5-2v4m-5 3v3m5 1v4m10-9v3m4-20v8m11-9v4m0 4v4m0 5v4m12-19v4m0 4v4m0 5v4m14-12v4m0 4v4m14-4v3m4 3v3" stroke-width="2"/>
+   <path fill="currentColor" stroke="none" d="M62 10q0 9 7 9-7 0-7 9 0-9-7-9 7 0 7-9M40 35q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m138-4q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6M154 6a11 11 0 1 0 12 16A12 12 0 0 1 154 6M110 60l4 3-4 3-4-3z"/>
+  </svg>
+  <h1 id="gameTitle">Inside <span>Building</span></h1>
+  <p id="subtitle">After Hours</p>
+  <div class="menuActions">
+   <button id="begin" autofocus><i data-i="play"></i><span>Start Game</span></button>
+   <div class="menuRow">
+    <button id="how"><i data-i="book"></i>How to Play</button>
+    <button id="audioChoice" aria-pressed="true"><i data-i="sound"></i><span>Sound on</span></button>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="book" class="glass">
+ <button class="exit" aria-label="Close journal"><i data-i="close"></i></button>
+ <small>INSIDE BUILDING  /  NIGHT LOG</small>
+ <h2>Journal <strong id="score"></strong></h2>
+ <p>Choose a story to jump to its time and floor. Select the person marked in gold to add it to your journal.</p>
+ <div id="entries"></div>
+</dialog>
+<dialog id="guide" class="glass">
+ <button class="exit" aria-label="Close guide"><i data-i="close"></i></button>
+ <small>INSIDE BUILDING  /  GUIDE</small>
+ <h2>Who’s still here after dark?</h2>
+ <p>Follow 99 people from the evening rush to the guard’s last round. Look for a gold name tag and select the person to collect their story. There are eight to find.</p>
+ <p>Choose a floor on the left. Drag to orbit and pinch or scroll to zoom. Drag the timeline to revisit a moment you missed.</p>
+ <dl><dt>Orbit</dt><dd>Drag</dd><dt>Pan / zoom</dt><dd>Right drag / scroll</dd><dt>Floors / overview</dt><dd>1–9 / 0</dd><dt>Follow / back</dt><dd>Click a person / Esc</dd><dt>Play / pause</dt><dd>Space</dd><dt>Rain / mute</dt><dd>R / M</dd><dt>Thoughts / journal</dt><dd>T / L</dd><dt>Hide controls</dt><dd>H</dd></dl>
+ <p>Press <b>S</b> to follow someone on the spiral stairs or <b>E</b> to ride the elevator. Press again to find another passenger. Both shortcuts switch to normal speed.</p>
+ <p>Press <b>C</b> to visit a conversation. Select a person and press <b>F</b> to switch between a close-up and a full view.</p>
+ <p>Press <b>V</b> to pause by a passing car. Press <b>Space</b> to play or <b>V</b> again to see the café and the skyline.</p>
+ <p>Use <b>B</b> to adjust music and ambience. Music by <a href="https://patrickdearteaga.com/" target="_blank" rel="noopener">Patrick de Arteaga</a> · Blues.</p>
+ <p>Select the logo at the top left to return to the main menu. Choose Continue to resume in this tab. For smoother playback, switch graphics to PERF.</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="load"><div class="spinner"></div><strong>Inside Building</strong><p id="message">Lighting up the building…</p></div>
+<script>window.addEventListener('error',function(e){let p=document.getElementById('message'); if(p&&e.message){document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.getElementById('load').hidden=false;p.textContent=e.message;}});</script>
+<!-- LICENSE -->
+<script type="module">/* GAME */</script>
+</body></html>
