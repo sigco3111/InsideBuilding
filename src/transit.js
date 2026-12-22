@@ -4,14 +4,14 @@
 const loadLead=3.96,unloadTail=3.14;
 const climbTime=11.9,descentTime=11.24;
 const callers=[
- ['Hyunwoo Cho','Café guest',0x51677c,0x373646,'side',0x2a2020],
- ['Yeojin Jung','Event coordinator',0xa7634b,0x272b38,'bob',0x2b1a1f],
- ['Haejin Kang','Visiting client',0x42536c,0x242432,'bun',0x4d2b23],
- ['Jiho Noh','Photo club member',0xe8e3d5,0x534333,'crop',0x1d1719],
- ['Eunsol Choi','Freelancer',0xe4c798,0x1e344e,'pony',0x3c2721],
- ['Jinsu Oh','Facilities manager',0x536680,0x2b344c,'side',0x484243],
- ['Jaewon Lee','Night technician',0x4b685f,0x29313c,'crop',0x31272a],
- ['Yeri Jang','Publishing assistant',0xc97645,0x373442,'bob',0x231b20]
+ ['조현우','카페 손님',0x51677c,0x373646,'side',0x2a2020],
+ ['정여진','행사 담당자',0xa7634b,0x272b38,'bob',0x2b1a1f],
+ ['강해진','방문 고객',0x42536c,0x242432,'bun',0x4d2b23],
+ ['노지호','사진 동호회원',0xe8e3d5,0x534333,'crop',0x1d1719],
+ ['최은솔','프리랜서',0xe4c798,0x1e344e,'pony',0x3c2721],
+ ['오진수','시설 관리자',0x536680,0x2b344c,'side',0x484243],
+ ['이재원','야간 기술자',0x4b685f,0x29313c,'crop',0x31272a],
+ ['장예리','출판 보조원',0xc97645,0x373442,'bob',0x231b20]
 ];
 function passengerSchedule(schedule,first){
  const arrive=(i,t,z=.5)=>schedule(first+i,0,6.92,6.47,180,'off').act(t,'wander')

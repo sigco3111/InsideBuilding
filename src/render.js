@@ -192,12 +192,13 @@ function resizeGame(){
    composer.setSize(s.x,s.y);if(occlusion)occlusion.uniforms.pixel.value.set(1/s.x,1/s.y);
  }
 }
+const qualityLabels={HIGH:'높음',ULTRA:'최고',PERF:'성능'};
 function setQuality(q){
  if(!renderer.getContext().getExtension('EXT_color_buffer_float'))q='PERF';
  mode=q;
  renderer.shadowMap.enabled=mode!=='PERF';renderer.shadowMap.needsUpdate=true;
  try{releasePost();resizeGame();makePost()}catch(e){if(q==='PERF')throw e;return setQuality(q==='ULTRA'?'HIGH':'PERF')}
- $('quality').textContent=mode;
+ $('quality').textContent=qualityLabels[mode];
 }
 let lastShadow=-1;
 function drawWorld(t){

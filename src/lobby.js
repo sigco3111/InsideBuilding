@@ -39,7 +39,7 @@ function openLobby(resuming){
  previewTime=0;previewFrame=-Infinity;lastShadow=-1;
  lobby.classList.remove('navigating');
  $('toast').hidden=true;
- $('begin').querySelector('span').textContent=resuming?'Continue':'Start Game';
+ $('begin').querySelector('span').textContent=resuming?'이어 하기':'게임 시작';
  document.body.classList.add('waiting');
  lobby.showModal();
 }

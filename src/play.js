@@ -18,8 +18,8 @@ const icons={
 };
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
-const floorNames=['Lobby & Security','Books & Bakery','Fitness Studio','Engineering','Pool Lounge','Book Café','Meeting Rooms','Break Room','Design Studio','Rooftop Garden'];
-const floorText=f=>f===9?'RF':(f+1)+'F';
+const floorNames=['로비·경비실','서점·빵집','운동실','개발팀 사무실','당구 라운지','북카페','회의실','휴게실','디자인 스튜디오','옥상 정원'];
+const floorText=f=>f===9?'옥상':(f+1)+'층';
 const Sound=buildSound();
 let hour=20.2,seconds=132,rate=1,paused=false,wet=0,isRaining=false,muted=true,showTags=false;
 let sim,updateCity,animateInterior,drawPeople,moveLift,focused=-1,selected=null,flight=null,lost=false;
@@ -40,8 +40,8 @@ function updateLog(){
    const btn=document.createElement('button'),found=discovered.has(i);
    if(found)btn.className='found';
    btn.innerHTML='<b>'+(found?'✓ ':'0'+(i+1)+' ')+e.title+'</b><small>'+e.hint+'</small>'+(found?'<span>'+e.description+'</span>':'');
-   btn.title='Jump to this scene';
-   btn.onclick=()=>{ $('book').close();seek(eventTimes[i]);focusLevel(eventFloors[i]);playPause(true);toast('Select the person marked in gold.'); };
+   btn.title='이 장면으로 이동';
+   btn.onclick=()=>{ $('book').close();seek(eventTimes[i]);focusLevel(eventFloors[i]);playPause(true);toast('금빛 이름표가 붙은 인물을 선택하세요.'); };
    $('entries').append(btn);
  });
 }
@@ -50,13 +50,13 @@ function discover(p){
  discovered.add(p.event);
  try{localStorage.setItem(keyName,JSON.stringify([...discovered]))}catch{}
  updateLog();Sound.click(true);
- toast(discovered.size===8?'Night Watcher · You found all eight stories!':'Story saved · '+sim.events[p.event].title,3600);
+ toast(discovered.size===8?'밤의 관찰자 · 이야기 여덟 개를 모두 찾았습니다!':'기록장에 추가 · '+sim.events[p.event].title,3600);
 }
 let closeFace=false,conversation=null,outsideIndex=-1;
 function framing(portrait=false,pair=null){
  outsideIndex=-1;$('street').classList.remove('on');
  closeFace=portrait;conversation=pair;
- $('face').textContent=portrait?'Full view (F)':'Close-up (F)';
+ $('face').textContent=portrait?'전체 보기 (F)':'가까이 보기 (F)';
  $('chat').classList.toggle('on',!!pair);
 }
 function watchStreet(){
@@ -69,13 +69,13 @@ function watchStreet(){
    const phase=clamp(8*Math.round((seconds+3.35)/8),8,480);
    seek(phase-3.35);playPause(true);
    fly(new V(1.798,.23,12.29),Math.max(16.6,22/camera.aspect),1.14,.229);
-   toast('Street traffic · Space to play · V for the next view');
+   toast('도로 · Space로 재생 · V로 다음 장면');
  }else if(next===1){
    fly(new V(6,1.12,9),Math.max(32,47/camera.aspect),.595,.256);
-   toast('Outside the café · V for the skyline');
+   toast('카페 앞 · V로 스카이라인 보기');
  }else{
    fly(new V(5,35,-6),Math.max(77,104/camera.aspect),.809,.21);
-   toast('City lights · 0 for the full building');
+   toast('도시의 불빛 · 0으로 건물 전체 보기');
  }
 }
 function inspect(p){
@@ -102,7 +102,7 @@ const conversations=[
 function watchTable(){
  const options=conversations.filter(([a,b])=>sim.people[a].active&&sim.people[b].active&&
     sim.people[a].exchange&&sim.people[b].exchange);
- if(!options.length){toast('The tables are quiet. Try earlier in the evening.');return}
+ if(!options.length){toast('지금은 대화하는 사람이 없습니다. 시간을 조금 앞당겨 보세요.');return}
  const pair=options[(options.indexOf(conversation)+1)%options.length];
  const [a,b,x,y,z,dist,angle,elev,width]=pair;
  const left=sim.people[a],right=sim.people[b];
@@ -156,7 +156,7 @@ function followJourney(kind){
 }
 function panel(){
  const p=selected;if(!p)return;
- $('personFloor').textContent=floorText(p.floor)+' · '+(p.onStairs?'Spiral stairs':p.inCar?'Glass elevator':floorNames[p.floor]);
+ $('personFloor').textContent=floorText(p.floor)+' · '+(p.onStairs?'나선 계단':p.inCar?'유리 엘리베이터':floorNames[p.floor]);
  $('personName').textContent=p.name;$('role').textContent=p.role;
  $('thought').textContent='“'+p.thought+'”';$('state').textContent=p.icon+' '+p.state;
  $('percent').textContent=p.fatigue+'%';$('bar').firstElementChild.style.width=p.fatigue+'%';
@@ -189,7 +189,7 @@ function moveCamera(dt){
  const distance=camera.position.distanceTo(controls.target);
  const faceMix=closeFace?1:smooth(5.98-distance,0,2.77);
  if(selected){
-   if(!selected.active){focusLevel(-1);toast('They’ve left the building.');return}
+   if(!selected.active){focusLevel(-1);toast('이 인물은 건물을 떠났습니다.');return}
    if(focused!==selected.floor){focused=selected.floor;refreshButtons();lastShadow=-1}
    aimPoint.copy(selected.root.position);aimPoint.y+=.88;
    if(faceMix>0)aimPoint.lerp(portraitTarget(selected),faceMix);
@@ -221,7 +221,7 @@ function makeTargets(){
  for(const p of sim.people){
    const o=new THREE.Mesh(hitGeo,hitMat);o.userData.p=p;targets.push(o);
    const tip=document.createElement('button');tip.className='tag';tip.hidden=true;
-   tip.onclick=()=>inspect(p);tip.setAttribute('aria-label','Follow '+p.name);$('labels').append(tip);p.tag=tip;
+   tip.onclick=()=>inspect(p);tip.setAttribute('aria-label','따라가기: '+p.name);$('labels').append(tip);p.tag=tip;
  }
 }
 function positionTags(){
@@ -242,7 +242,7 @@ function positionTags(){
    const txt=(event?'✦':p.icon)+' '+label;
    if(tip.textContent!==txt){
      tip.textContent=txt;
-     p.tagRadius=22+label.length*3.35;
+     p.tagRadius=22+label.length*(/\p{Script=Hangul}/u.test(label)?6.1:3.35);
    }
    const radius=Math.min(p.tagRadius,innerWidth*.39);
    if(tmp.z>1||tmp.z< -1||y<42||y>innerHeight-70||x<radius||x>innerWidth-radius||used.some(u=>Math.abs(u.x-x)<u.radius+radius&&Math.abs(u.y-y)<32&&(!event||u.event))){tip.hidden=true;continue}
@@ -261,8 +261,8 @@ function pick(e){
 function playPause(stop){
  if(stop)updateClock();
  paused=stop;$('pause').innerHTML='<i>'+icon(stop?'play':'pause')+'</i>';
- $('pause').title=stop?'Play (Space)':'Pause (Space)';
- $('pause').setAttribute('aria-label',stop?'Play':'Pause');
+ $('pause').title=stop?'재생 (Space)':'일시 정지 (Space)';
+ $('pause').setAttribute('aria-label',stop?'재생':'일시 정지');
  if(!stop&&hour>=26)seek(0);
 }
 function seek(minutes){
@@ -274,7 +274,7 @@ function updateClock(){
  const m=Math.floor(hour*60+.0001);
  const pad=n=>('0'+n).slice(-2);
  $('clock').textContent=pad(Math.floor(m/60)%24)+':'+pad(m%60);
- $('phase').textContent=hour<19.5?'Dusk':hour<21.5?'Evening':hour<24?'Night':'Late night';
+ $('phase').textContent=hour<19.5?'해 질 무렵':hour<21.5?'저녁':hour<24?'밤':'깊은 밤';
  $('scrub').value=(hour-18)*60;
  $('scrub').style.setProperty('--progress',(hour-18)*12.5+'%');
 }
@@ -285,7 +285,7 @@ function zoom(value){
 }
 function weatherUI(){
  $('weather').innerHTML='<i>'+icon(isRaining?'rain':'moon')+'</i>';
- $('weather').title=(isRaining?'Turn off rain':'Turn on rain')+' (R)';
+ $('weather').title=(isRaining?'비 끄기':'비 켜기')+' (R)';
  $('weather').classList.toggle('on',isRaining);
 }
 function setupUI(){
@@ -293,9 +293,9 @@ function setupUI(){
  document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('on',+b.dataset.speed===rate));
  for(let i=-1;i<=9;i++){
    const btn=document.createElement('button');
-   btn.dataset.tip=i===-1?'Overview':floorNames[i];
+   btn.dataset.tip=i===-1?'건물 전체 보기':floorNames[i];
    btn.innerHTML=i===-1?'<i>'+icon('all')+'</i>':floorText(i);
-   btn.setAttribute('aria-label',i<0?'Overview':floorText(i)+' '+floorNames[i]);
+   btn.setAttribute('aria-label',i<0?'건물 전체 보기':floorText(i)+' '+floorNames[i]);
    btn.onclick=()=>focusLevel(i);floorButtons.push(btn);
    if(i===-1)$('floors').append(btn);else $('floors').insertBefore(btn,$('floors').children[1]||null);
  }
@@ -316,9 +316,9 @@ function setupUI(){
    d.querySelector('.exit').onclick=()=>d.close();
    d.onclick=e=>{const b=d.getBoundingClientRect();if(e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))d.close()};
  });
- $('graphics').onclick=()=>{setQuality(({HIGH:'ULTRA',ULTRA:'PERF',PERF:'HIGH'})[mode]);toast('Graphics · '+mode)};
+ $('graphics').onclick=()=>{setQuality(({HIGH:'ULTRA',ULTRA:'PERF',PERF:'HIGH'})[mode]);toast('그래픽 · '+qualityLabels[mode])};
  $('weather').onclick=()=>{
-   isRaining=!isRaining;weatherUI();toast(isRaining?'Rain':'Clear skies',1600);
+   isRaining=!isRaining;weatherUI();toast(isRaining?'비':'맑음',1600);
  };
  let soundWanted=true;
  try{
@@ -331,7 +331,7 @@ function setupUI(){
  function enableAudio(on){
    muted=!Sound.setEnabled(on);$('sound').innerHTML='<i>'+icon(muted?'mute':'sound')+'</i>';
    soundWanted=!muted;updateChoice();
-   $('sound').title=(muted?'Unmute':'Mute')+' (M)';$('sound').setAttribute('aria-label',$('sound').title);
+   $('sound').title=(muted?'소리 켜기':'음소거')+' (M)';$('sound').setAttribute('aria-label',$('sound').title);
    try{localStorage.setItem('ibAudio',muted?'off':'on')}catch{}
  }
  $('sound').onclick=()=>enableAudio(muted);
@@ -356,7 +356,7 @@ function setupUI(){
    const b=$('audioChoice');
    b.setAttribute('aria-pressed',String(soundWanted));
    b.querySelector('i').innerHTML=icon(soundWanted?'sound':'mute');
-   b.querySelector('span').textContent=soundWanted?'Sound on':'Sound off';
+   b.querySelector('span').textContent=soundWanted?'소리 켜짐':'소리 꺼짐';
  }
  updateChoice();
  $('audioChoice').onclick=()=>enableAudio(!soundWanted);
@@ -365,7 +365,7 @@ function setupUI(){
    if(!e.target.closest('#mixer,#mixPanel'))openMixer(false);
  },true);
  $('plus').onclick=()=>zoom(.77);$('minus').onclick=()=>zoom(1.3);$('home').onclick=()=>focusLevel(-1);
- $('tags').onclick=()=>{showTags=!showTags;$('tags').classList.toggle('on',showTags);toast(showTags?'Thoughts on':'Thoughts off',1400)};
+ $('tags').onclick=()=>{showTags=!showTags;$('tags').classList.toggle('on',showTags);toast(showTags?'생각 표시 켜짐':'생각 표시 꺼짐',1400)};
  document.addEventListener('click',e=>{if(e.target.closest('button'))Sound.click()});
  let start;
  canvas.addEventListener('pointerdown',e=>start=e.button===0?[e.clientX,e.clientY]:null);
@@ -391,7 +391,7 @@ function setupUI(){
  window.addEventListener('resize',resizeGame);
  new ResizeObserver(resizeGame).observe(canvas);
  document.addEventListener('visibilitychange',()=>{lastNow=performance.now()});
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('message').textContent='Restoring graphics…';$('load').hidden=false});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('message').textContent='그래픽을 복구하는 중…';$('load').hidden=false});
  canvas.addEventListener('webglcontextrestored',()=>{try{sessionStorage.setItem('ibResume',JSON.stringify({hour,paused,rate,isRaining,mode}))}catch{}location.reload()});
  updateLog();makeTargets();updateClock();
 }
@@ -407,7 +407,7 @@ function loop(now){
  const uiDelta=clamp((now-lastNow)/1000,0,.5);lastNow=now;
  const delta=paused||document.querySelector('dialog[open]')?0:dt*rate;
  if(hour<26){hour+=delta/60;seconds+=delta}
- if(hour>=26&&!paused){hour=26;playPause(true);toast('2 AM · Press Play to return to 6 PM.',4800)}
+ if(hour>=26&&!paused){hour=26;playPause(true);toast('새벽 2시 · 재생을 누르면 오후 6시로 돌아갑니다.',4800)}
  wet=mix(wet,+isRaining,1-Math.exp(-dt*4));
  const lift=sim.update(hour,seconds);
  moveCamera(uiDelta);
@@ -416,7 +416,7 @@ function loop(now){
  positionTags();
  if(now-lastInfo>100){
    lastInfo=now;updateClock();panel();
-   if(!$('mixPanel').hidden)$('hearing').textContent=muted?'Muted · Press M to unmute':focused<0?'City at night · Traffic and wind':floorText(focused)+' '+floorNames[focused];
+   if(!$('mixPanel').hidden)$('hearing').textContent=muted?'음소거 · M을 눌러 소리 켜기':focused<0?'도시의 밤 · 도로 소리와 바람':floorText(focused)+' '+floorNames[focused];
    $('stairs').classList.toggle('on',!!selected?.onStairs);
    $('elevator').classList.toggle('on',selected?.transit?.kind==='lift');
  }
@@ -452,6 +452,6 @@ async function startGame(){
   }catch{}
   registerStudio();bakeInteriorLight();setupUI();setQuality(mode);focusLevel(-1,true);playPause(paused);
   openLobby(false);requestAnimationFrame(loop);
- }catch(err){$('message').textContent=err.message;console.error(err)}
+ }catch(err){$('message').textContent='게임을 불러오지 못했습니다. 브라우저의 그래픽 가속을 확인하고 다시 시도해 주세요.';console.error(err)}
 }
 requestAnimationFrame(()=>requestAnimationFrame(startGame));

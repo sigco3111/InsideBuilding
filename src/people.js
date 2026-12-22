@@ -3,45 +3,45 @@ function buildPeople(parent) {
   const pi=Math.PI, rad=pi/180, {sin, cos, max, min, abs}=Math;
   const clamp=v=>min(1,max(0,v)), mix=(a,b,x)=>a+(b-a)*x;
   const events=[
-    ['Just One More Edit','9F · 18:08–18:37','A junior designer was packing up when her team lead stopped by. Just one tiny change, she said.'],
-    ['Dinner at Last','1F · 19:32–19:58','The smell drifts out of a paper bag in the lobby. The engineering team finally gets its fried chicken.'],
-    ['Urgent Briefing','7F · 20:05–20:45','The order of tomorrow’s presentations has changed. The empty meeting room fills up again.'],
-    ['Wide Awake','4F · 21:30–22:05','His head sinks toward the keyboard. A little chime jolts him awake. The build is done.'],
-    ['The Last Sheet','8F · 22:05–22:35','The copier swallowed the last page of the presentation. One gentle tug and it came loose.'],
-    ['Two on the Roof','RF · 22:40–23:25','One watched the lights on the bridge. The other spotted a tiny star just above them.'],
-    ['The Last Lights','9F → 1F · 00:00–01:45','A flashlight winds down the stairs. The night guard checks each floor for lights left on.'],
-    ['Five More Minutes','8F · 00:37–02:00','Someone has fallen asleep in the warm lounge. Only the vending machine is still glowing.']
+    ['딱 한 군데만','9층 · 18:08–18:37','짐을 챙기던 신입 디자이너에게 팀장이 다가왔다. 딱 한 군데만 고쳐 달라고 했다.'],
+    ['드디어 저녁','1층 · 19:32–19:58','로비의 종이봉투에서 고소한 냄새가 난다. 개발팀이 드디어 치킨을 받았다.'],
+    ['긴급 회의','7층 · 20:05–20:45','내일 발표 순서가 바뀌었다. 비어 있던 회의실이 다시 사람들로 찬다.'],
+    ['잠이 확 깼다','4층 · 21:30–22:05','키보드 쪽으로 고개가 꾸벅 떨어지려던 순간, 짧은 알림음에 잠이 깬다. 빌드가 끝났다.'],
+    ['마지막 한 장','8층 · 22:05–22:35','복사기가 발표 자료의 마지막 장을 삼켰다. 살살 잡아당기자 종이가 빠져나왔다.'],
+    ['옥상에 남은 두 사람','옥상 · 22:40–23:25','한 사람은 다리의 조명을 바라봤다. 다른 사람은 그 위에 뜬 작은 별을 발견했다.'],
+    ['마지막 불빛','9층 → 1층 · 00:00–01:45','손전등 불빛이 나선 계단을 따라 내려간다. 야간 경비원이 층마다 불이 꺼졌는지 확인한다.'],
+    ['5분만 더','8층 · 00:37–02:00','따뜻한 휴게실에서 누군가 잠들었다. 이제 자판기 불빛만 남았다.']
   ].map(([title,hint,description])=>({title,hint,description}));
   const navy=0x253451, ink=0x202332, darkHair=0x271e20, chestnut=0x573427, linen=0xeee8db;
   // Name, position, shirt, pants, hair style, hair pigment, shoes.
   const profiles=[
-    ['Gicheol Han','Night guard',0x385071,navy,'cap',0x78757a],
-    ['Doyun Lee','Courier',0xf29a26,ink,'helmet',darkHair],
-    ['Subin Jang','Baker',linen,0xa16445,'bun',chestnut],
-    ['Jihun Moon','Book editor',0x55777a,0xbda789,'side',darkHair],
-    ['Areum Seo','Yoga instructor',0xe3573d,0x253b54,'pony',chestnut],
-    ['Taeo Song','Trainer',0x3e6092,0x292f38,'crop',darkHair],
-    ['Sunwoo Park','Software engineer',0x94b0d0,navy,'side',darkHair],
-    ['Sohee Kwon','Developer',0xe4ad5d,0x3a4155,'bob',chestnut],
-    ['Minjae Yoon','Junior developer',0x366b91,0x2e3948,'wave',darkHair],
-    ['Jiho Son','Service planner',0x315651,0xb6a282,'crop',darkHair],
-    ['Dain Song','Brand designer',0xb34537,0x37394c,'bob',0x442622],
-    ['Ruri Choi','Barista',linen,0x333e43,'pony',darkHair],
-    ['Jaehyun Oh','Researcher',0x6a7fa9,0x544438,'wave',chestnut],
-    ['Jinyoung Gong','Director',0x344667,ink,'side',0x615957],
-    ['Gaeun Yoo','Planning manager',0xc38452,0x343145,'bun',darkHair],
-    ['Eunho Jung','Operations specialist',0xe5e1d5,0x30405c,'side',darkHair],
-    ['Harin Kim','Junior designer',0x7295b6,0x253b57,'bob',darkHair],
-    ['Yujeong Bae','Design lead',0x814636,ink,'bun',chestnut],
-    ['Yerin Nam','Illustrator',0xf3d9ab,0x437778,'pony',chestnut],
-    ['Junseo Ko','Photographer',0x395f76,0xcdb18c,'wave',darkHair],
-    ['Insuk Ahn','Cleaner',0x308682,0x243958,'bun',0x484047],
-    ['Sion Lim','Product manager',0xd4683c,0x263d5a,'crop',darkHair]
+    ['한기철','야간 경비원',0x385071,navy,'cap',0x78757a],
+    ['이도윤','배달원',0xf29a26,ink,'helmet',darkHair],
+    ['장수빈','제빵사',linen,0xa16445,'bun',chestnut],
+    ['문지훈','출판 편집자',0x55777a,0xbda789,'side',darkHair],
+    ['서아름','요가 강사',0xe3573d,0x253b54,'pony',chestnut],
+    ['송태오','트레이너',0x3e6092,0x292f38,'crop',darkHair],
+    ['박선우','소프트웨어 엔지니어',0x94b0d0,navy,'side',darkHair],
+    ['권소희','개발자',0xe4ad5d,0x3a4155,'bob',chestnut],
+    ['윤민재','신입 개발자',0x366b91,0x2e3948,'wave',darkHair],
+    ['손지호','서비스 기획자',0x315651,0xb6a282,'crop',darkHair],
+    ['송다인','브랜드 디자이너',0xb34537,0x37394c,'bob',0x442622],
+    ['최루리','바리스타',linen,0x333e43,'pony',darkHair],
+    ['오재현','연구원',0x6a7fa9,0x544438,'wave',chestnut],
+    ['공진영','이사',0x344667,ink,'side',0x615957],
+    ['유가은','기획 매니저',0xc38452,0x343145,'bun',darkHair],
+    ['정은호','운영 담당자',0xe5e1d5,0x30405c,'side',darkHair],
+    ['김하린','신입 디자이너',0x7295b6,0x253b57,'bob',darkHair],
+    ['배유정','디자인 팀장',0x814636,ink,'bun',chestnut],
+    ['남예린','일러스트레이터',0xf3d9ab,0x437778,'pony',chestnut],
+    ['고준서','사진가',0x395f76,0xcdb18c,'wave',darkHair],
+    ['안인숙','미화원',0x308682,0x243958,'bun',0x484047],
+    ['임시온','제품 매니저',0xd4683c,0x263d5a,'crop',darkHair]
   ];
   const firstGuest=profiles.length;
   profiles.push(...regulars.map(visitorProfile));
-  for(const [i,name] of ['Younghoon Ryu','Jungmin Kwon','Seunghee Cho','Jaehee Yoon'].entries())
-    profiles.push(visitorProfile([1,name,'Visitor'],i+7));
+  for(const [i,name] of ['류영훈','권정민','조승희','윤재희'].entries())
+    profiles.push(visitorProfile([1,name,'방문객'],i+7));
   const firstCaller=profiles.length;
   profiles.push(...callers);
   function flashlight(root) {
@@ -196,46 +196,46 @@ function buildPeople(parent) {
   // One minute of in-game time is one second at normal speed. Keyframes make a scrub
   // deterministic, including people in transit and the lift's doors.
   const actions={
-    watch:['stand','🔑','On lobby duty','Here comes the evening rush./Did everyone return their passes?'],
-    patrol:['patrol','🔦','Checking the lights','Better check the window locks./Anyone left on this floor?',6],
-    drop:['carry','🍗','Delivering dinner','You’re all still here?/Two orders of chicken, right?',1],
-    pickup:['talk','🍗','Picking up dinner','Half spicy, half plain!/The elevator’s going to smell amazing.',1],
-    pack:['carry','🥡','Carrying dinner','Better hurry before it gets cold.'],
-    bake:['work','🥐','Arranging pastries','Three loaves left./Time to prep tomorrow’s dough.'],
-    read:['book','📖','Reading','Just one more page./I should copy that line down.'],
-    yoga:['yoga','🌿','Teaching yoga','A long, slow breath out./My shoulders are tense again.'],
-    curls:['weights','💪','Doing curls','Three more!/Is my left arm weaker?'],
-    coding:['type','💻','Writing code','Just need the tests to pass./The bug’s gone. How?'],
-    compile:['type','💻','Preparing a release','One last look at the logs./Will this version work?'],
-    nod:['doze','💤','Fighting sleep','I was coding in my dreams…/Oh! The build is done.',3],
-    exit:['phone','🏠','Leaving on time','I’m leaving on time today!/I might just catch that bus.'],
-    aim:['cue','🎱','Lining up a shot','A little off the edge./Sink this and I take the lead.'],
-    cheer:['talk','👏','Watching pool','A little to the left!/There’s no way that goes in.'],
-    bar:['coffee','☕','Brewing coffee','Last orders!/Maybe the nutty roast.'],
-    coffee:['coffee','☕','Having coffee','How many cups is that today?/That smell wakes me right up.'],
-    note:['type','✏️','Revising the slides','Back to the first slide./One more chart?'],
-    report:['brief','💬','Urgent Briefing','Let’s start with the chart./The speaking order has changed.',2],
-    listen:['listen','💡','In a meeting','I’ll rearrange tomorrow’s schedule./Let’s go with that plan.',2],
-    print:['work','📄','Making copies','Twenty copies, double-sided./This copier takes forever.'],
-    jam:['jam','📄','Clearing a paper jam','Of course it’s the last page…/Easy now. Don’t tear.',4],
-    finish:['type','🎨','Revising a design','Is this color better?/I’ll call this one Final_Final.'],
-    caught:['hesitate','💬','Stopped on the way out','My bag was already packed…/Another revision?',0],
-    request:['talk','💬','Requesting an edit','Just this one spot./Got a minute?',0],
-    critique:['talk','💬','Reviewing a design','Could we brighten the background?/This version really stands out.'],
-    sigh:['sigh','💭','Working late','How late do the taxis run?/Looks like dinner at my desk.'],
-    stretch:['stretch','🙌','Stretching','Ouch, my shoulders…/Time to stretch my wrists too.'],
-    yawn:['sigh','🥱','Stifling a yawn','My eyes won’t stay open./No more coffee tonight.'],
-    glimpse:['listen','💭','Daydreaming','Where did I leave my umbrella?/When would I get home if I left now?'],
-    palette:['paint','🎨','Choosing colors','Just a little orange in the red./What color is a sunset?'],
-    rest:['sit','🌙','Taking a break','Nice breeze tonight./Let’s look out at the horizon.'],
-    stars:['point','✨','Stargazing','See that star above the bridge?/You can still see stars here.',5],
-    night:['stand','🌃','Admiring the view','The river’s full of bridge lights./The cars look smaller than stars.',5],
-    clear:['cart','🧹','Cleaning the floor','The whole hallway shines./I need to oil these wheels.'],
-    sofa:['sleep','💤','Napping on the sofa','Five more minutes…/I thought I’d gone home…',7],
-    stroll:['stand','🚶','Taking a stroll','Stairs today!/Just one more floor.'],
-    look:['stand','💭','Thinking','It’s finally quiet./Is it that late already?'],
-    waiting:['stand','↕️','Waiting for the elevator','Any second now./Which floor is it on?'],
-    off:['stand','','Off duty','That’s it for today.']
+    watch:['stand','🔑','로비 근무 중','저녁이라 사람이 몰려오는군./다들 출입증을 반납했나?'],
+    patrol:['patrol','🔦','소등 확인 중','창문도 잠겼는지 봐야지./이 층에 아직 남은 분 있나?',6],
+    drop:['carry','🍗','저녁 배달 중','아직 다들 여기 계세요?/치킨 두 마리 맞죠?',1],
+    pickup:['talk','🍗','저녁 받는 중','양념 반, 후라이드 반!/엘리베이터에 치킨 냄새가 가득하겠네.',1],
+    pack:['carry','🥡','저녁 옮기는 중','식기 전에 얼른 가야지.'],
+    bake:['work','🥐','빵을 진열하는 중','빵 세 덩이 남았네./내일 쓸 반죽을 준비해야지.'],
+    read:['book','📖','독서 중','딱 한 쪽만 더./이 문장은 적어 둬야겠다.'],
+    yoga:['yoga','🌿','요가 지도 중','길고 천천히 내쉬어요./또 어깨에 힘이 들어갔네.'],
+    curls:['weights','💪','팔 운동 중','세 번만 더!/왼팔에 힘이 덜 들어가나?'],
+    coding:['type','💻','코드 작성 중','테스트만 통과하면 돼./버그가 사라졌네. 왜지?'],
+    compile:['type','💻','배포 준비 중','로그를 마지막으로 한 번만 더 보자./이번 버전은 잘 될까?'],
+    nod:['doze','💤','잠을 참는 중','꿈에서도 코딩하고 있었네…/아! 빌드가 끝났구나.',3],
+    exit:['phone','🏠','정시 퇴근 중','오늘은 제시간에 간다!/그 버스 탈 수 있겠는데.'],
+    aim:['cue','🎱','당구 조준 중','가장자리보다 살짝 안쪽으로./이 공만 넣으면 앞선다.'],
+    cheer:['talk','👏','당구 구경 중','왼쪽으로 조금만 더!/저게 들어갈 리가 없지.'],
+    bar:['coffee','☕','커피 내리는 중','마지막 주문이요!/고소한 원두가 좋으려나.'],
+    coffee:['coffee','☕','커피 마시는 중','오늘 몇 잔째지?/냄새만 맡아도 잠이 깨네.'],
+    note:['type','✏️','발표 자료 수정 중','첫 장부터 다시 보자./그래프 하나 더 넣을까?'],
+    report:['brief','💬','긴급 회의','그래프부터 볼까요./발표 순서가 바뀌었어요.',2],
+    listen:['listen','💡','회의 중','내일 일정을 다시 잡아야겠다./그렇게 진행하시죠.',2],
+    print:['work','📄','복사 중','양면으로 스무 부./이 복사기는 왜 이렇게 느리지?'],
+    jam:['jam','📄','걸린 종이를 빼는 중','하필 마지막 장이네…/천천히. 찢어지면 안 돼.',4],
+    finish:['type','🎨','디자인 수정 중','이 색이 더 낫나?/이번엔 파일명을 최종_진짜최종으로 해야지.'],
+    caught:['hesitate','💬','퇴근길에 붙잡힘','가방까지 다 쌌는데…/또 수정이요?',0],
+    request:['talk','💬','수정 요청 중','여기 한 군데만요./잠깐 시간 돼요?',0],
+    critique:['talk','💬','디자인 검토 중','배경을 조금 밝힐까요?/이 버전이 확 눈에 띄네요.'],
+    sigh:['sigh','💭','야근 중','이 시간에도 택시가 잡힐까?/저녁도 책상에서 먹겠네.'],
+    stretch:['stretch','🙌','기지개 켜는 중','아이고, 어깨야…/손목도 풀어 줘야지.'],
+    yawn:['sigh','🥱','하품을 참는 중','눈이 자꾸 감겨./오늘은 커피 그만 마셔야지.'],
+    glimpse:['listen','💭','딴생각 중','우산을 어디에 뒀더라?/지금 출발하면 몇 시에 도착하지?'],
+    palette:['paint','🎨','색을 고르는 중','빨간색에 주황을 조금만 섞자./노을은 무슨 색일까?'],
+    rest:['sit','🌙','쉬는 중','오늘 바람 좋다./수평선을 보자.'],
+    stars:['point','✨','별을 보는 중','다리 위에 저 별 보여?/여기서도 별이 보이네.',5],
+    night:['stand','🌃','야경을 보는 중','다리 불빛이 강에 가득하네./차가 별보다 작아 보여.',5],
+    clear:['cart','🧹','바닥 청소 중','복도가 반짝거리네./이 바퀴에 기름을 쳐야겠다.'],
+    sofa:['sleep','💤','소파에서 졸고 있음','5분만 더…/집에 온 줄 알았는데…',7],
+    stroll:['stand','🚶','산책 중','오늘은 계단으로!/한 층만 더.'],
+    look:['stand','💭','생각 중','드디어 조용해졌네./벌써 이렇게 늦었어?'],
+    waiting:['stand','↕️','엘리베이터 기다리는 중','이제 곧 오겠지./지금 몇 층에 있지?'],
+    off:['stand','','퇴근함','오늘은 여기까지.']
   };
   Object.assign(actions,visitorActions);
   const liftTrips=[];
@@ -531,7 +531,7 @@ function buildPeople(parent) {
         d.listen=speaking?0:envelope(u,.025,.247,.72,.965);
         if(p.guest&&p.event<0&&['brief','listen','discuss','sip'].includes(p.pose)){
           const drinking=p.pose==='sip'&&d.sip>.25;
-          p.state=drinking?'Taking a sip':speaking?'Speaking':'Listening';
+          p.state=drinking?'한 모금 마시는 중':speaking?'말하는 중':'듣는 중';
           p.icon=drinking?'☕':speaking?'💬':'💭';
         }
       }
@@ -962,14 +962,14 @@ function buildPeople(parent) {
       p.fatigue=Math.round(min(99,max(2,9+(p.id*11)%23+t*.146+sin(p.id+t*.06)*4-
         (p.id===0?29:0)-(act==='sleep'?(t-397)*.49:0))));
       p.event=patrol?6:moving||act==='patrol'?-1:event;
-      const mark=f=>f===9?'RF':(Math.round(f)+1)+'F';
+      const mark=f=>f===9?'옥상':(Math.round(f)+1)+'층';
       const trip=p.transit;
-      p.state=trip?.kind==='lift'?(p.boarding?'Boarding':p.alighting?'Stepping out':b.mode==='through'?'Stopping':p.inCar?'Elevator':'Waiting for the elevator')+' · '+mark(trip.from)+' → '+mark(trip.to):
-        stairs?(patrol?'Patrol':'Spiral stairs')+' · '+(b.f>a.f?'Going up':'Going down')+' → '+mark(b.f):walking&&p.id!==20?'Walking':label;
+      p.state=trip?.kind==='lift'?(p.boarding?'탑승 중':p.alighting?'내리는 중':b.mode==='through'?'정차 중':p.inCar?'엘리베이터 이동 중':'엘리베이터 기다리는 중')+' · '+mark(trip.from)+' → '+mark(trip.to):
+        stairs?(patrol?'순찰 중':'나선 계단')+' · '+(b.f>a.f?'올라가는 중':'내려가는 중')+' → '+mark(b.f):walking&&p.id!==20?'걷는 중':label;
       p.icon=patrol?'🔦':trip?.kind==='lift'?'↕️':walking&&p.id!==20?'🚶':icon;
       const alternatives=thought.split('/');
-      p.thought=riding?'The doors should open soon.':stairs&&!patrol?'Almost there.':
-        walking&&p.id!==20&&!patrol&&!carry?'Time for a quick break.':alternatives[(Math.floor(t/7)+shiftSeed+p.id)%alternatives.length];
+      p.thought=riding?'곧 문이 열리겠지.':stairs&&!patrol?'거의 다 왔네.':
+        walking&&p.id!==20&&!patrol&&!carry?'잠깐 쉬다 가야겠다.':alternatives[(Math.floor(t/7)+shiftSeed+p.id)%alternatives.length];
       if(!p.active)continue;
       let yaw=a.yaw*rad;
       p.slope=Math.sign(b.f-a.f);

@@ -1,65 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101825">
-<meta name="description" content="Follow 99 people through nine floors and a rooftop garden. Discover eight stories in a 3D observation game you can play in your browser.">
-<meta property="og:title" content="Inside Building · After Hours">
+<meta name="description" content="9개 층과 옥상 정원에서 99명의 밤을 지켜보고 여덟 가지 이야기를 모으는 3D 관찰 게임입니다.">
+<meta property="og:title" content="인사이드 빌딩: 퇴근 시간 이후">
 <meta property="og:image" content="https://t9t9.github.io/InsideBuilding/media/menu.jpg">
-<meta property="og:url" content="https://t9t9.github.io/InsideBuilding/">
-<title>Inside Building · After Hours</title>
+<title>인사이드 빌딩: 퇴근 시간 이후</title>
 <link rel="icon" href="data:,">
 <style>/* UI */</style>
 
 </head>
 <body>
-<canvas id="world" aria-label="Live 3D cutaway of the building"></canvas>
+<canvas id="world" aria-label="건물 내부를 보여 주는 실시간 3D 단면도"></canvas>
 <div id="vignette"></div>
 <div id="labels"></div>
 <header>
- <button id="logo" title="Return to main menu (Esc)" aria-label="Return to main menu"><svg viewBox="0 0 36 44" width="34" height="42" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M2 33V10l16-8 16 8v23l-16 8zm0-23 16 8 16-8M18 18v23M2 18l16 8 16-8M2 26l16 8 16-8"/><path d="m18 26 16-8v8l-16 8ZM2 10l16 8v8L2 18z" fill="currentColor"/></svg>
- <span class="brand">Inside Building<small>After Hours</small></span></button>
+ <button id="logo" title="메인 메뉴로 돌아가기 (Esc)" aria-label="메인 메뉴로 돌아가기"><svg viewBox="0 0 36 44" width="34" height="42" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M2 33V10l16-8 16 8v23l-16 8zm0-23 16 8 16-8M18 18v23M2 18l16 8 16-8M2 26l16 8 16-8"/><path d="m18 26 16-8v8l-16 8ZM2 10l16 8v8L2 18z" fill="currentColor"/></svg>
+ <span class="brand">인사이드 빌딩<small>퇴근 시간 이후</small></span></button>
  <aside>
- <button id="log" class="glass" title="Journal (L)"><i data-i="book"></i><span>Journal</span><b id="count">0 / 8</b></button>
+ <button id="log" class="glass" title="기록장 (L)"><i data-i="book"></i><span>기록장</span><b id="count">0 / 8</b></button>
  <div id="settings" class="glass">
-  <button id="weather" title="Turn on rain (R)" aria-label="Toggle rain"><i data-i="moon"></i></button>
-  <button id="sound" title="Unmute (M)" aria-label="Unmute"><i data-i="mute"></i></button>
-  <button id="mixer" title="Audio settings (B)" aria-label="Audio settings" aria-controls="mixPanel" aria-expanded="false"><i data-i="mixer"></i></button>
-  <button id="graphics" title="Change graphics quality" aria-label="Graphics quality"><strong id="quality">HIGH</strong><span id="fps">– FPS</span></button>
-  <button id="help" title="How to play (?)" aria-label="How to play"><i data-i="help"></i></button>
+  <button id="weather" title="비 켜기 (R)" aria-label="비 켜기·끄기"><i data-i="moon"></i></button>
+  <button id="sound" title="소리 켜기 (M)" aria-label="소리 켜기"><i data-i="mute"></i></button>
+  <button id="mixer" title="소리 설정 (B)" aria-label="소리 설정" aria-controls="mixPanel" aria-expanded="false"><i data-i="mixer"></i></button>
+  <button id="graphics" title="그래픽 품질 변경" aria-label="그래픽 품질"><strong id="quality">높음</strong><span id="fps">– FPS</span></button>
+  <button id="help" title="게임 방법 (?)" aria-label="게임 방법"><i data-i="help"></i></button>
  </div>
  </aside>
 </header>
-<section id="mixPanel" class="glass" hidden aria-label="Volume controls">
- <div class="row"><b>Audio settings</b><button id="mixClose" aria-label="Close audio settings"><i data-i="close"></i></button></div>
- <label for="musicGain">Music <output id="musicLevel">76%</output></label>
+<section id="mixPanel" class="glass" hidden aria-label="음량 조절">
+ <div class="row"><b>소리 설정</b><button id="mixClose" aria-label="소리 설정 닫기"><i data-i="close"></i></button></div>
+ <label for="musicGain">배경 음악 <output id="musicLevel">76%</output></label>
  <input type="range" id="musicGain" min="0" max="100" value="76">
- <label for="roomGain">Ambience & effects <output id="roomLevel">90%</output></label>
+ <label for="roomGain">환경음과 효과음 <output id="roomLevel">90%</output></label>
  <input type="range" id="roomGain" min="0" max="100" value="90">
  <small id="hearing"></small>
  <small>Blues · <a href="https://patrickdearteaga.com/" target="_blank" rel="noopener">Patrick de Arteaga</a></small>
 </section>
-<nav id="floors" class="glass" aria-label="Select a floor"></nav>
+<nav id="floors" class="glass" aria-label="층 선택"></nav>
 <div id="task" hidden></div>
 <div id="controls" class="glass">
- <div class="time"><span id="clock">20:12</span><small id="phase">Evening</small></div>
- <div id="playback"><button id="pause" title="Pause (Space)" aria-label="Pause"><i data-i="pause"></i></button><button data-speed="1" class="on">1×</button><button data-speed="2">2×</button><button data-speed="5">5×</button></div>
- <div class="track"><input id="scrub" type="range" min="0" max="480" value="132" step=".1" aria-label="Time of night"><div class="ticks"><span>18:00</span><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span></div></div>
+ <div class="time"><span id="clock">20:12</span><small id="phase">저녁</small></div>
+ <div id="playback"><button id="pause" title="일시 정지 (Space)" aria-label="일시 정지"><i data-i="pause"></i></button><button data-speed="1" class="on">1×</button><button data-speed="2">2×</button><button data-speed="5">5×</button></div>
+ <div class="track"><input id="scrub" type="range" min="0" max="480" value="132" step=".1" aria-label="시간대"><div class="ticks"><span>18:00</span><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span></div></div>
 </div>
 <div id="tools" class="glass">
- <button id="chat" title="Find a conversation (C)" aria-label="Find a conversation"><i data-i="chat"></i></button>
- <button id="stairs" title="Follow someone on the stairs (S)" aria-label="Follow the stairs"><i data-i="stairs"></i></button>
- <button id="elevator" title="Follow an elevator ride (E)" aria-label="Follow the elevator"><i data-i="elevator"></i></button>
- <button id="street" title="Traffic · Café · Skyline (V)" aria-label="Street views"><i data-i="street"></i></button>
- <button id="tags" title="Toggle thoughts (T)" aria-label="Toggle thoughts"><i data-i="label"></i></button>
- <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button><button id="minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button>
- <button id="home" title="Overview (0)" aria-label="Overview"><i data-i="home"></i></button>
+ <button id="chat" title="대화 찾아보기 (C)" aria-label="대화 찾아보기"><i data-i="chat"></i></button>
+ <button id="stairs" title="계단을 오르내리는 사람 따라가기 (S)" aria-label="계단 따라가기"><i data-i="stairs"></i></button>
+ <button id="elevator" title="엘리베이터 탑승객 따라가기 (E)" aria-label="엘리베이터 따라가기"><i data-i="elevator"></i></button>
+ <button id="street" title="도로 · 카페 · 스카이라인 (V)" aria-label="건물 밖 보기"><i data-i="street"></i></button>
+ <button id="tags" title="생각 표시 켜기·끄기 (T)" aria-label="생각 표시 켜기·끄기"><i data-i="label"></i></button>
+ <button id="plus" title="확대" aria-label="확대"><i data-i="plus"></i></button><button id="minus" title="축소" aria-label="축소"><i data-i="minus"></i></button>
+ <button id="home" title="건물 전체 보기 (0)" aria-label="건물 전체 보기"><i data-i="home"></i></button>
 </div>
 <section id="person" class="glass" hidden>
- <button id="unfollow" aria-label="Stop following"><i data-i="close"></i></button>
+ <button id="unfollow" aria-label="따라가기 중지"><i data-i="close"></i></button>
  <small id="personFloor"></small><h2><span id="personName"></span><em id="role"></em></h2>
- <div id="thought"></div><p id="state"></p><div class="row">Fatigue <span id="percent"></span></div><div id="bar"><div></div></div>
- <button id="face" title="Toggle close-up (F)">Close-up (F)</button>
+ <div id="thought"></div><p id="state"></p><div class="row">피로도 <span id="percent"></span></div><div id="bar"><div></div></div>
+ <button id="face" title="가까이 보기 전환 (F)">가까이 보기 (F)</button>
 </section>
 <dialog id="lobby" aria-labelledby="gameTitle" aria-describedby="subtitle">
  <div class="embers" aria-hidden="true"></div>
@@ -69,39 +68,39 @@
    <path d="M60 51v3m4-3v3m10-16v3m5-2v4m-5 3v3m5 1v4m10-9v3m4-20v8m11-9v4m0 4v4m0 5v4m12-19v4m0 4v4m0 5v4m14-12v4m0 4v4m14-4v3m4 3v3" stroke-width="2"/>
    <path fill="currentColor" stroke="none" d="M62 10q0 9 7 9-7 0-7 9 0-9-7-9 7 0 7-9M40 35q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m138-4q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6M154 6a11 11 0 1 0 12 16A12 12 0 0 1 154 6M110 60l4 3-4 3-4-3z"/>
   </svg>
-  <h1 id="gameTitle">Inside <span>Building</span></h1>
-  <p id="subtitle">After Hours</p>
+  <h1 id="gameTitle">인사이드 <span>빌딩</span></h1>
+  <p id="subtitle">퇴근 시간 이후</p>
   <div class="menuActions">
-   <button id="begin" autofocus><i data-i="play"></i><span>Start Game</span></button>
+   <button id="begin" autofocus><i data-i="play"></i><span>게임 시작</span></button>
    <div class="menuRow">
-    <button id="how"><i data-i="book"></i>How to Play</button>
-    <button id="audioChoice" aria-pressed="true"><i data-i="sound"></i><span>Sound on</span></button>
+    <button id="how"><i data-i="book"></i>게임 방법</button>
+    <button id="audioChoice" aria-pressed="true"><i data-i="sound"></i><span>소리 켜짐</span></button>
    </div>
   </div>
  </div>
 </dialog>
 <dialog id="book" class="glass">
- <button class="exit" aria-label="Close journal"><i data-i="close"></i></button>
- <small>INSIDE BUILDING  /  NIGHT LOG</small>
- <h2>Journal <strong id="score"></strong></h2>
- <p>Choose a story to jump to its time and floor. Select the person marked in gold to add it to your journal.</p>
+ <button class="exit" aria-label="기록장 닫기"><i data-i="close"></i></button>
+ <small>인사이드 빌딩 / 야간 기록</small>
+ <h2>기록장 <strong id="score"></strong></h2>
+ <p>이야기를 선택하면 해당 시간과 층으로 이동합니다. 금빛 이름표가 붙은 인물을 선택해 기록장에 이야기를 모으세요.</p>
  <div id="entries"></div>
 </dialog>
 <dialog id="guide" class="glass">
- <button class="exit" aria-label="Close guide"><i data-i="close"></i></button>
- <small>INSIDE BUILDING  /  GUIDE</small>
- <h2>Who’s still here after dark?</h2>
- <p>Follow 99 people from the evening rush to the guard’s last round. Look for a gold name tag and select the person to collect their story. There are eight to find.</p>
- <p>Choose a floor on the left. Drag to orbit and pinch or scroll to zoom. Drag the timeline to revisit a moment you missed.</p>
- <dl><dt>Orbit</dt><dd>Drag</dd><dt>Pan / zoom</dt><dd>Right drag / scroll</dd><dt>Floors / overview</dt><dd>1–9 / 0</dd><dt>Follow / back</dt><dd>Click a person / Esc</dd><dt>Play / pause</dt><dd>Space</dd><dt>Rain / mute</dt><dd>R / M</dd><dt>Thoughts / journal</dt><dd>T / L</dd><dt>Hide controls</dt><dd>H</dd></dl>
- <p>Press <b>S</b> to follow someone on the spiral stairs or <b>E</b> to ride the elevator. Press again to find another passenger. Both shortcuts switch to normal speed.</p>
- <p>Press <b>C</b> to visit a conversation. Select a person and press <b>F</b> to switch between a close-up and a full view.</p>
- <p>Press <b>V</b> to pause by a passing car. Press <b>Space</b> to play or <b>V</b> again to see the café and the skyline.</p>
- <p>Use <b>B</b> to adjust music and ambience. Music by <a href="https://patrickdearteaga.com/" target="_blank" rel="noopener">Patrick de Arteaga</a> · Blues.</p>
- <p>Select the logo at the top left to return to the main menu. Choose Continue to resume in this tab. For smoother playback, switch graphics to PERF.</p>
+ <button class="exit" aria-label="안내 닫기"><i data-i="close"></i></button>
+ <small>인사이드 빌딩 / 안내</small>
+ <h2>밤이 깊어도 아직 누가 남아 있을까요?</h2>
+ <p>저녁에 사람들이 모여드는 때부터 경비원의 마지막 순찰까지 99명의 밤을 지켜보세요. 금빛 이름표가 붙은 인물을 선택하면 이야기를 얻습니다. 모두 여덟 가지입니다.</p>
+ <p>왼쪽에서 층을 고릅니다. 드래그하면 시점이 돌고, 화면을 두 손가락으로 벌리거나 스크롤하면 확대됩니다. 놓친 장면은 시간 막대를 끌어서 다시 보세요.</p>
+ <dl><dt>회전</dt><dd>드래그</dd><dt>이동 / 확대·축소</dt><dd>오른쪽 버튼 드래그 / 스크롤</dd><dt>층 선택 / 전체 보기</dt><dd>1–9 / 0</dd><dt>따라가기 / 뒤로</dt><dd>인물 클릭 / Esc</dd><dt>재생 / 일시 정지</dt><dd>Space</dd><dt>비 / 음소거</dt><dd>R / M</dd><dt>생각 / 기록장</dt><dd>T / L</dd><dt>조작부 숨기기</dt><dd>H</dd></dl>
+ <p><b>S</b>를 누르면 나선 계단, <b>E</b>를 누르면 엘리베이터를 이용하는 사람을 따라갑니다. 한 번 더 누르면 다른 사람을 찾습니다. 두 단축키 모두 재생 속도를 1배로 바꿉니다.</p>
+ <p><b>C</b>를 눌러 대화 장면으로 이동합니다. 인물을 선택한 뒤 <b>F</b>를 누르면 가까이 보기와 전체 보기 사이를 전환합니다.</p>
+ <p><b>V</b>를 누르면 지나가는 차 옆에서 화면이 멈춥니다. <b>Space</b>를 눌러 재생하거나, <b>V</b>를 다시 눌러 카페와 스카이라인을 둘러보세요.</p>
+ <p><b>B</b>를 눌러 배경 음악과 환경음의 음량을 조절합니다. 배경 음악: <a href="https://patrickdearteaga.com/" target="_blank" rel="noopener">Patrick de Arteaga</a> · Blues.</p>
+ <p>왼쪽 위 로고를 누르면 메인 메뉴로 돌아갑니다. 이어 하기를 누르면 같은 탭에서 계속할 수 있습니다. 화면이 끊기면 그래픽을 성능 모드로 바꿔 보세요.</p>
 </dialog>
 <div id="toast" role="status" hidden></div>
-<div id="load"><div class="spinner"></div><strong>Inside Building</strong><p id="message">Lighting up the building…</p></div>
+<div id="load"><div class="spinner"></div><strong>인사이드 빌딩</strong><p id="message">건물에 불을 켜는 중…</p></div>
 <script>window.addEventListener('error',function(e){let p=document.getElementById('message'); if(p&&e.message){document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.getElementById('load').hidden=false;p.textContent=e.message;}});</script>
 <!-- LICENSE -->
 <script type="module">/* GAME */</script>
