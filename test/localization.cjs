@@ -1,0 +1,44 @@
+const {chromium}=require('playwright-core');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--mute-audio']});
+ try{
+  const p=await b.newPage({offline:true,viewport:{width:1000,height:640},reducedMotion:'reduce'});
+  const errors=[], external=[];
+  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+  p.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.error(m.text())}});
+  p.on('request',r=>{if(!/^(file|data|blob):/.test(r.url()))external.push(r.url())});
+  const get=id=>p.locator('#'+id), text=async id=>(await get(id).textContent()).trim();
+  const wait=async(id,state='visible')=>get(id).waitFor({state,timeout:65000});
+  const shots=path.resolve('build/localization'); fs.mkdirSync(shots,{recursive:true});
+  const snap=async(name)=>p.screenshot({path:path.join(shots,name+'.jpg'),quality:89,timeout:35000});
+  await p.goto(pathToFileURL(path.resolve('index.html')).href);
+  await wait('load','hidden');await wait('begin');
+  assert.equal(await p.locator('html').getAttribute('lang'),'ko');
+  assert.equal(await text('begin'),'게임 시작');
+  await p.evaluate(async()=>{await document.fonts.ready});
+  assert.ok(await p.evaluate(()=>document.fonts.check('18px "Inside Korean"','게임 시작')));
+  await get('how').click();await wait('guide');assert.match(await text('guide'),/나선 계단/);await p.keyboard.press('Escape');await wait('guide','hidden');
+  console.log('title, font, guide');
+  await get('begin').click();await wait('controls');
+  await get('pause').click();assert.equal(await get('pause').getAttribute('aria-label'),'재생');
+  await get('log').click();await wait('book');assert.equal(await get('entries').locator('button').count(),8);
+  assert.match(await text('entries'),/딱 한 군데만/);
+  await get('entries').locator('button').first().click();await wait('book','hidden');
+  assert.equal(await text('clock'),'18:18');
+  const tag=p.getByRole('button',{name:'따라가기: 김하린'});
+  await tag.waitFor({state:'visible',timeout:16000});
+  await tag.evaluate(e=>e.click());await wait('person');
+  assert.equal(await text('personName'),'김하린');assert.match(await text('thought'),/[가-힣]/);
+  assert.equal(await text('count'),'1 / 8');await p.waitForTimeout(450);await snap('play');
+  await get('log').click();await wait('book');assert.match(await get('entries').locator('.found').innerText(),/팀장이 다가왔다/);
+  await snap('journal');await p.keyboard.press('Escape');await wait('book','hidden');
+  await get('logo').click();await wait('begin');assert.equal(await text('begin'),'이어 하기');
+  await get('begin').click();await wait('person');assert.equal(await text('personName'),'김하린');
+  assert.deepEqual(errors,[]); assert.deepEqual(external,[]);
+  console.log('PASS: offline title, guide, start, pause, eight entries, jump, inspect, unlock, resume; Chrome '+await b.version());
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
