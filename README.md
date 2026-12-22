@@ -1,79 +1,55 @@
-# Inside Building · After Hours
+# 인사이드 빌딩: 퇴근 시간 이후
 
-### [브라우저에서 바로 플레이 · Play in your browser ↗](https://t9t9.github.io/InsideBuilding/)
+### [브라우저에서 한국어판 실행 ↗](https://sigco3111.github.io/InsideBuilding/)
 
-**Start Game**을 누르거나 Enter를 눌러 시작하세요. 게임 내 모든 텍스트는 영어로 표시됩니다.
+> [t9t9의 Inside Building · After Hours](https://github.com/t9t9/InsideBuilding)를 바탕으로 만든 비공식 한국어판입니다. [원작 플레이](https://t9t9.github.io/InsideBuilding/) · [원작 README](README.upstream.md)
 
-Select **Start Game** or press Enter. All in-game text is in English.
+![한국어 타이틀과 실시간 3D 건물 야경](media/ko-title.jpg)
 
-<a href="https://t9t9.github.io/InsideBuilding/"><img src="media/night.gif" width="800" height="450" alt="A night inside the tower, from the book café to the spiral stairs"></a>
+## 저녁 8시 12분, 아직 건물에 누가 있을까요?
 
-[20초 플레이 영상 · 20-second gameplay video](media/InsideBuilding.mp4)　·　Chrome / WebGL 2　·　설치 없이 실행 · No installation required
+개발팀은 치킨을 기다리고, 디자인실에서는 수정 사항이 하나 더 생깁니다. 옥상에서는 도시의 불빛 너머로 별을 찾는 사람들이 있습니다. 웹 브라우저에서 1~9층과 옥상 정원을 오가며 99명의 밤을 지켜보는 3D 관찰 게임입니다. **금빛 이름표가 붙은 인물**을 선택하면 그 순간이 기록장에 남습니다. 여덟 이야기를 모두 찾아보세요.
 
-## 저녁 8시 12분
+- **시작하기:** 브라우저에서 열고 **게임 시작**을 누릅니다. WebGL 2를 지원하는 브라우저가 필요합니다. 별도 설치나 계정은 필요하지 않습니다. 화면이 끊기면 오른쪽 위 그래픽 버튼에서 **성능** 모드로 바꿔 보세요.
+- **둘러보기:** 왼쪽에서 층을 고르고, 드래그해 카메라를 돌립니다. 휠이나 두 손가락으로 확대·축소합니다. 시간 막대를 움직이면 놓친 순간으로 돌아갈 수 있습니다.
+- **이야기 모으기:** 기록장의 항목을 누르면 해당 층과 시간으로 이동합니다. 금빛 이름표를 눌러 이야기를 해금합니다. 발견한 이야기는 해당 사이트의 브라우저 저장소에 남습니다.
+- **중간에 쉬기:** 왼쪽 위 로고를 눌러 메뉴로 돌아간 다음 **이어 하기**로 같은 탭에서 보던 장면을 계속할 수 있습니다.
 
-9층 디자인실에서는 아직 두 사람이 이야기를 나누고 있습니다. 아래층에서 커피 머신이 스팀을 뿜고, 누군가는 나선계단으로 향합니다. 마지막 불을 끄는 경비원이 지나가기 전에 건물 곳곳에 숨은 **여덟 장면**을 찾아보세요. 금빛으로 표시된 사람을 누르면 그 순간이 관찰 도감에 남습니다.
+| 조작 | 기능 |
+| --- | --- |
+| `1`~`9` / `0` | 층 선택 / 건물 전체 보기 |
+| 클릭 / `Esc` | 인물 따라가기 / 돌아가기 |
+| `C` / `F` | 대화 찾아보기 / 가까이 보기 전환 |
+| `S` / `E` | 나선 계단 / 엘리베이터를 이용하는 사람 따라가기 |
+| `Space` / `R` | 재생·일시 정지 / 비 켜기·끄기 |
+| `L` / `B` / `M` | 기록장 / 음량 설정 / 음소거 |
+| `T` / `V` / `H` | 생각 표시 / 건물 밖 보기 / 조작부 숨기기 |
 
-아홉 층과 옥상 정원을 한 화면에서 돌려 보며 99명의 저녁을 따라가는 3D 관찰 게임입니다. 가구와 운동 기구 등 15종을 Blender에서 만들고 나무와 가죽의 질감, 유리와 금속에 비치는 야경을 다듬었습니다. 층을 바꿀 때마다 16개 현장 녹음을 조합해 회의실의 말소리, 러닝머신의 발소리, 북카페의 찻잔 소리가 달라집니다.
+## 한글화 범위
 
-**이번 업데이트**에서는 [메인 화면](media/menu.jpg)에 실시간 야경을 담았습니다. **How to Play**에서 조작법을 확인하고 **Sound**로 소리를 설정하세요. 대기 중에는 게임 시계가 흐르지 않습니다. 왼쪽 위 로고를 누르고 **Continue**를 선택하면 같은 창에서 보던 장면으로 돌아옵니다. 새로고침하면 저녁이 새로 시작되고, 브라우저에 저장한 도감과 소리 설정은 유지됩니다.
+메인 메뉴, 조작 안내, 층과 시간대 이름, 접근성 라벨, 인물의 이름·직업·생각·상태, 여덟 이야기의 제목·힌트·본문, 그래픽과 소리 설정을 옮겼습니다. 원작의 3D 간판·소품 속 글씨, 음악과 환경음은 그대로입니다. 한글 글꼴은 서브셋을 HTML에 포함해 외부 글꼴 요청 없이 표시합니다.
 
-**처음이라면** 7 → 3 → 6 순서로 층을 옮겨 보세요. 놓친 장면은 하단 시간 막대를 되돌려 살펴볼 수 있습니다.
+![9층 인물 정보와 첫 이야기 해금 알림](media/ko-play.jpg)
 
-## 8:12 PM
+[한국어 기록장 캡처](media/ko-journal.jpg) · [세로 화면 타이틀 캡처](media/ko-title-mobile.jpg)
 
-Two designers are still talking on the ninth floor. Three floors below, the espresso machine hisses. Someone heads for the spiral stairs. Find **eight small stories** before the guard turns out the last light. Select a person marked in gold to save the moment in your journal.
+## 로컬 실행과 확인
 
-This 3D observation game follows 99 people across nine floors and a rooftop garden. We built 15 furniture and prop models in Blender, refined the wood and leather surfaces, and added reflections to the glass and metal. A mix of 16 field recordings changes with the camera, from a meeting in progress to footsteps on a treadmill and cups clinking in the café.
-
-**New in this release** · The [main menu](media/menu.jpg) looks out over a live city while the game clock stays still. Check **How to Play** and choose your sound setting. Select the logo in the top left to return to the menu, then **Continue** to pick up where you left off in this tab. Reloading starts a new evening and keeps your saved journal and sound preferences.
-
-**On your first visit**, try floors 7 → 3 → 6. Drag the timeline back to revisit a moment you missed.
-
-| 조작 · Control | 기능 · Action |
-|---|---|
-| 드래그 / 휠 · Drag / scroll | 회전 / 확대 · Orbit / zoom |
-| 1–9 / 0 | 층 선택 / 전경 · Floor / overview |
-| 클릭 / Esc · Click / Esc | 인물 따라가기 / 돌아가기 · Follow / return |
-| C / F | 대화 / 얼굴 보기 · Conversations / close-up |
-| S / E | 계단 / 엘리베이터 · Stairs / elevator |
-| Space / R | 일시정지 / 비 · Pause / rain |
-| L / B / M | 도감 / 음량 / 음소거 · Journal / mixer / mute |
-
-## 건물 둘러보기 · 12 in-game views
-
-사진을 누르면 1920 × 1080으로 열립니다. Select any view for the full-size screenshot.
-
-<table>
-<tr><td><a href="media/01.jpg"><img src="media/01.jpg" alt="건물 전경 · The tower" width="440"></a><br>건물 전경 · The tower</td><td><a href="media/02.jpg"><img src="media/02.jpg" alt="로비 · Lobby" width="440"></a><br>로비 · Lobby</td></tr>
-<tr><td><a href="media/03.jpg"><img src="media/03.jpg" alt="서점과 베이커리 · Bookshop & bakery" width="440"></a><br>서점과 베이커리 · Bookshop & bakery</td><td><a href="media/04.jpg"><img src="media/04.jpg" alt="피트니스 · Gym" width="440"></a><br>피트니스 · Gym</td></tr>
-<tr><td><a href="media/05.jpg"><img src="media/05.jpg" alt="개발팀 · Engineering" width="440"></a><br>개발팀 · Engineering</td><td><a href="media/06.jpg"><img src="media/06.jpg" alt="당구 라운지 · Pool lounge" width="440"></a><br>당구 라운지 · Pool lounge</td></tr>
-<tr><td><a href="media/07.jpg"><img src="media/07.jpg" alt="북카페 · Book café" width="440"></a><br>북카페 · Book café</td><td><a href="media/08.jpg"><img src="media/08.jpg" alt="회의실 · Meeting room" width="440"></a><br>회의실 · Meeting room</td></tr>
-<tr><td><a href="media/09.jpg"><img src="media/09.jpg" alt="휴게실 · Break room" width="440"></a><br>휴게실 · Break room</td><td><a href="media/10.jpg"><img src="media/10.jpg" alt="디자인실 · Design studio" width="440"></a><br>디자인실 · Design studio</td></tr>
-<tr><td><a href="media/11.jpg"><img src="media/11.jpg" alt="옥상 정원 · Rooftop garden" width="440"></a><br>옥상 정원 · Rooftop garden</td><td><a href="media/12.jpg"><img src="media/12.jpg" alt="나선계단 · Spiral stairs" width="440"></a><br>나선계단 · Spiral stairs</td></tr>
-</table>
-
-## 제작 자료 · Credits
-
-Music by [Patrick de Arteaga](https://patrickdearteaga.com/) — *Blues*. [현장 녹음 · Sound credits](SOUND.md) · [모델과 재질 · Model and material credits](ASSETS.md) · [Three.js](https://threejs.org/)
-
-## 개발 소스 · Build from source
-
-게임 소스, C++ 조명 계산, Rust 카메라 제어, Blender 제작 스크립트와 Chrome 테스트를 포함합니다. 일반 빌드에는 Node.js와 npm이 필요합니다. 저장소의 `index.html`에 통합된 캐릭터, 모션과 음향을 그대로 재사용합니다. 이 파일을 빌드 전에 지우지 마세요. 개별 에셋의 이용 조건은 위 출처 문서를 확인하세요.
-
-The repository includes the game source, C++ lighting code, Rust camera controls, Blender generation scripts and browser tests. Keep the released `index.html` in place. It supplies the integrated cast, movement and audio for offline builds. The release does not distribute standalone Mixamo files or music tracks.
-
-With Node.js 22 and npm installed, run the following from the repository root.
+이미 빌드된 `index.html`을 WebGL 2 지원 브라우저에서 열거나, Node.js 22와 npm으로 다시 빌드하세요. 이 저장소의 `index.html`에는 원작의 캐릭터·동작·음향이 게임에 통합되어 있습니다. 다시 빌드하기 전에 삭제하지 마세요.
 
 ```sh
 npm ci
 npm run build
-npm test
+node test/localization.cjs
 ```
 
-Open **Inside Building.html** locally. The Chrome tests run in fresh profiles and write screenshots under `build/`. To publish a tested build, copy the HTML output to `index.html`. GitHub Pages serves the root of `main`.
+`npm run build`는 `Inside Building.html`을 생성합니다. 재배포할 때 검증한 빌드를 루트의 `index.html`에 복사합니다. 3D 화면은 Three.js r170을 사용하고, 기본 빌드는 저장소에 포함된 WebAssembly와 조명 데이터를 재사용합니다. 원작 C++·Rust·Blender 도구는 [원작 README](README.upstream.md)에 정리되어 있습니다.
 
-- [src/](src/) contains the Three.js scene, shaders, menus, simulation, sound mixer and story events. [test/](test/) contains browser checks.
-- [Engine/](Engine/) contains the shared source. The default build uses [prebuilt/](prebuilt/). On Windows, `npm run build:native` rebuilds both modules with PowerShell 7, g++ and Rust with the wasm32-unknown-emscripten target and rust-lld.
-- [tools/](tools/) contains optional asset processing scripts. They depend on local source material and tools such as Blender, Python, NumPy and FFmpeg. The default build does not run them. For your own licensed media inputs, `node build.cjs --local-media` reads the prepared files from `src/` instead of using the release media.
-- `npm run build:inspect` creates `build/rooms.html` for scene checks. Open it with `?f=6&t=133` to view the book café at 20:13.
+오프라인 데스크톱 Chrome에서 타이틀, 한글 글꼴, 도움말, 시작과 일시 정지, 기록장 8개 항목, 첫 이야기 해금과 이어 하기를 확인했습니다. 가로·세로 화면 크기에서 타이틀을 확인했습니다. 원작의 전체 브라우저 테스트 묶음은 이 환경에서 제한 시간 내에 끝나지 않았으며, 나머지 일곱 이야기의 수동 해금과 실기기 모바일·게임패드·음질은 검증하지 않았습니다.
+
+## 제작진과 이용 조건
+
+- 원작: [t9t9](https://github.com/t9t9/InsideBuilding). 원작에 저장소 전체를 대상으로 한 별도 라이선스가 명시되지 않았습니다. 이 비공식 포크는 원작이나 개별 에셋에 새로운 라이선스를 부여하지 않습니다.
+- 음악: [Patrick de Arteaga](https://patrickdearteaga.com/)의 *Blues*. 음량 설정과 도움말에도 음악 크레딧을 유지했습니다. 음원을 단독으로 재판매하거나 재라이선스하지 않습니다. 효과음과 상세 조건은 [SOUND.md](SOUND.md)를 확인하세요.
+- 인물과 동작: Adobe Mixamo, 재질·모델: Poly Haven, Mint 등. 기존 통합 에셋을 그대로 사용하고, Mixamo 모델과 동작을 개별 파일로 다시 배포하지 않습니다. [ASSETS.md](ASSETS.md)에 제작자와 개별 조건이 있습니다.
+- 엔진: [Three.js](https://threejs.org/), MIT 고지는 HTML에 포함되어 있습니다. 한글 글꼴: Noto Sans KR 서브셋, [SIL Open Font License 1.1](OFL-NotoSansKR.txt).
