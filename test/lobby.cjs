@@ -1,7 +1,7 @@
 const {chromium}=require('playwright-core');
 const path=require('path'),fs=require('fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('url');
 (async()=>{
- const b=await chromium.launch({channel:'chrome',headless:true,args:['--disable-extensions','--mute-audio']});
+ const b=await chromium.launch({channel:'chrome',headless:true,args:['--disable-extensions','--use-angle=swiftshader','--enable-unsafe-swiftshader','--mute-audio']});
  const dir=fs.mkdtempSync('build/menu-');console.log(dir);
  const errors=[];
  const p=await b.newPage({offline:true,hasTouch:true,viewport:{width:1600,height:900}});
@@ -12,8 +12,8 @@ const path=require('path'),fs=require('fs'),assert=require('node:assert/strict')
  p.on('requestfailed',r=>errors.push(r.url()));
  try{
    await p.goto(pathToFileURL(path.resolve('Inside Building.html')).href);
-   assert.equal(await p.locator('html').getAttribute('lang'),'en');
-   assert.doesNotMatch(fs.readFileSync('Inside Building.html','utf8'),/[가-힣]/);
+   assert.equal(await p.locator('html').getAttribute('lang'),'ko');
+   assert.match(fs.readFileSync('Inside Building.html','utf8'),/[가-힣]/);
    await get('begin').waitFor({timeout:60000});await get('load').waitFor({state:'hidden'});
    assert.equal(await p.locator(':focus').getAttribute('id'),'begin');
    assert.equal(await get('controls').isVisible(),false);
@@ -31,34 +31,34 @@ const path=require('path'),fs=require('fs'),assert=require('node:assert/strict')
    await key('Escape');await get('guide').waitFor({state:'hidden'});assert.ok(await get('lobby').isVisible());
    await key('ArrowRight');await key('Enter');assert.equal(await get('audioChoice').getAttribute('aria-pressed'),'false');
    await key('Tab');await key('Enter');await get('controls').waitFor({timeout:3500});await key('Space');
-   assert.equal(await get('clock').textContent(),'20:12');assert.match(await get('sound').getAttribute('aria-label'),/Unmute/);
+   assert.equal(await get('clock').textContent(),'20:12');assert.match(await get('sound').getAttribute('aria-label'),/소리 켜기/);
    await key('6');await p.waitForTimeout(1350);await shot('reading');
    const saved=await get('scrub').inputValue();
    await get('logo').click();await shot('continue');
-   assert.match(await get('begin').innerText(),/Continue/);
+   assert.match(await get('begin').innerText(),/이어 하기/);
    await get('how').tap();await get('guide').locator('.exit').tap();
    await get('begin').tap();await shot('resumed');
-   assert.equal(await get('scrub').inputValue(),saved);assert.match(await get('task').innerText(),/Book Café/);
+   assert.equal(await get('scrub').inputValue(),saved);assert.match(await get('task').innerText(),/북카페/);
    await key('l');await shot('journal');await key('Escape');
    await key('Escape');await key('Escape');await get('lobby').waitFor({timeout:3500});
    await key('Escape');await get('controls').waitFor({timeout:3500});
    await key('s');await p.waitForTimeout(1150);await key('Space');
-   assert.equal(await get('pause').getAttribute('aria-label'),'Play');
+   assert.equal(await get('pause').getAttribute('aria-label'),'재생');
    const traveller=await get('personName').innerText();
    const transitTime=await get('scrub').inputValue();
-   assert.match(await get('personFloor').innerText(),/Spiral stairs/);
+   assert.match(await get('personFloor').innerText(),/나선 계단/);
    await get('logo').click();await p.waitForTimeout(1350);await key('Enter');
    await p.waitForTimeout(350);assert.equal(await get('personName').innerText(),traveller);
    assert.equal(await get('scrub').inputValue(),transitTime);
    await shot('traveller');
-   assert.match(await get('personFloor').innerText(),/Spiral stairs/);
+   assert.match(await get('personFloor').innerText(),/나선 계단/);
    await p.setViewportSize({width:390,height:844});
    await p.reload();await get('begin').waitFor({timeout:60000});
    assert.equal(await get('audioChoice').getAttribute('aria-pressed'),'false');
    await get('how').tap();await shot('phone-guide');await get('guide').locator('.exit').tap();
    await get('audioChoice').tap();await get('begin').tap();await p.waitForTimeout(1200);
-   await get('floors').getByRole('button',{name:/3F/}).tap();await p.waitForTimeout(1200);
-   assert.match(await get('task').textContent(),/Fitness/);await get('logo').tap();
+   await get('floors').getByRole('button',{name:/3층/}).tap();await p.waitForTimeout(1200);
+   assert.match(await get('task').textContent(),/운동실/);await get('logo').tap();
    await get('begin').tap();await shot('phone-play');
    assert.deepEqual(errors,[]); console.log('PASS',await b.version());
  }finally{await b.close()}
